@@ -1,0 +1,95 @@
+Print Directions – Visited Cities
+Problem Statement
+
+The program must accept a matrix of size R × C representing R × C cities. A person visits the cities starting from the top-left position and marks the visited cities with integers starting from 1.
+
+The integers in the matrix represent the order in which the cities were visited.
+
+The asterisks (*) in the matrix represent the cities that were not visited.
+
+The program must print the directions in which the person moved to visit the cities.
+
+Directions are represented as:
+
+N → North
+
+S → South
+
+E → East
+
+W → West
+
+Boundary Conditions
+2 ≤ R, C ≤ 25
+Input Format
+
+The first line contains R and C separated by a space.
+
+The next R lines each contain C values separated by a space.
+
+Each value will either be:
+
+an integer representing the visited order
+
+* representing not visited
+
+Output Format
+
+Print the directions separated by a space representing how the person moved from city 1 → 2 → 3 → ....
+
+Sample Input
+5 5
+1 2 * 8 9
+* 3 6 7 10
+* 4 5 * 11
+* * 16 * 12
+* * 15 14 13
+Sample Output
+E S S E N E N E S S S S W W N
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int R,C;
+    scanf("%d %d",&R,&C);
+
+    int row[1000], col[1000];
+    char s[10];
+    int max=0;
+
+    for(int i=0;i<R;i++)
+    {
+        for(int j=0;j<C;j++)
+        {
+            scanf("%s",s);
+
+            if(strcmp(s,"*")!=0)
+            {
+                int val = atoi(s);
+                row[val] = i;
+                col[val] = j;
+
+                if(val>max)
+                max = val;
+            }
+        }
+    }
+
+    for(int i=1;i<max;i++)
+    {
+        int r1=row[i], c1=col[i];
+        int r2=row[i+1], c2=col[i+1];
+
+        if(r2>r1) printf("S ");
+        else if(r2<r1) printf("N ");
+        else if(c2>c1) printf("E ");
+        else if(c2<c1) printf("W ");
+    }
+
+    return 0;
+}
