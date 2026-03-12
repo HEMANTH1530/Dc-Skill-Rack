@@ -1,0 +1,81 @@
+Sample Input / Output 1
+
+Input
+
+Chennai TamilNadu
+
+Output
+
+lannehc Udanllmat
+
+Explanation
+
+Reverse each word
+
+Chennai → iannehC
+
+TamilNadu → udaNlimaT
+
+Keep uppercase/lowercase positions same as original
+
+Final result:
+
+lannehc Udanllmat
+Sample Input / Output 2
+
+Input
+
+GoogleChrome FireFox MicrosoftEdge
+
+Output
+
+EmorhCelgoog XofeRif EgdetfosoRrcim
+
+Explanation
+
+Each word is reversed but the case positions remain the same as in the original word.
+
+
+
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+void reverseStringRetainCase(char *str)
+{
+    int i=0;
+
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            i++;
+            continue;
+        }
+
+        int start=i;
+
+        while(str[i]!=' ' && str[i]!='\0')
+            i++;
+
+        int end=i-1;
+
+        int len=end-start+1;
+
+        char word[100];
+        int k=0;
+
+        for(int j=start;j<=end;j++)
+            word[k++]=str[j];
+
+        for(int j=0;j<len;j++)
+        {
+            char ch=word[len-1-j];
+
+            if(isupper(str[start+j]))
+                str[start+j]=toupper(ch);
+            else
+                str[start+j]=tolower(ch);
+        }
+    }
+}
